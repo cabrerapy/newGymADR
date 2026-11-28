@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## Consolidación local NP-003.7C.2C — 2026-11-28
+
+Se revalidaron `npm run typecheck` (exit 0), `npm test` (**48/48**), `npm run build` (exit 0) y `npm run test:integration:sessions:local` (**16/16**, exit 0), exclusivamente con `127.0.0.1:8001` y `adr-cross-auth-local`. `git diff --check` y whitespace de archivos nuevos/documentales aprobados. La revisión acotada de los quince archivos no detectó secretos reales. No se modificaron fuentes backend para cerrar este incremento.
+
+Rama `np-003-public-portal`; HEAD inicial `7c185417936bba96701f33f5a4c3a1c37a92b3f0`; upstream local `origin/np-003-public-portal`. Commit técnico local: `c41e0e85d58d73765f041be49c2c23375acce1f6`, `feat(backend): implement local BFF session persistence`, únicamente 13 archivos backend. Este apartado y el documento 2C se consolidan exclusivamente en `docs: document NP-003.7C2C local session persistence`; el hash documental queda disponible tras crear el commit. Se exige verificar árbol limpio antes del diseño documental NP-003.7C.2D, cuyo documento no debe commitearse.
+
+NP-003.7C.2C sigue limitado a metadatos sintéticos locales, sin autenticación funcional ni preparación productiva. No se modificaron frontend, infra/CDK, Docker o dependencias; no se accedió a LCM ni AWS remoto; sin push ni despliegue. Presupuesto objetivo máximo **US$ 20/mes**, habitual inferior a **US$ 15/mes**. Los apartados inferiores conservan el estado histórico anterior a la consolidación.
+
+## Actualización NP-003.7C.2C — 2026-11-28
+
+Este apartado actualiza el estado histórico conservado debajo. NP-003.7C.2B está incorporado en el HEAD aceptado `7c185417936bba96701f33f5a4c3a1c37a92b3f0` (`inicio de backEnd`), rama `np-003-public-portal`; no se duplicó su commit. Tras habilitar acceso de sesión al repositorio desde Codex, el preflight Git confirmó árbol limpio sin staged, unstaged ni untracked.
+
+NP-003.7C.2C añade persistencia de metadatos **exclusivamente sintéticos y locales**: tabla dedicada `adr-cross-auth-local`, endpoint `http://127.0.0.1:8001`, validación runtime, versiones CSRF y concurrencia independientes, escrituras condicionales y rotación transaccional. No es una sesión apta para producción ni acredita autenticación real.
+
+Validación final verificada: `npm run typecheck` y `npm run build` aprobados; `npm test` **48/48**; `npm run test:integration:sessions:local` **16/16 en dos ejecuciones**, incluida reutilización de la tabla existente, rotación concurrente entre clientes y verificación de limpieza de fixtures propios. `git diff --check` y whitespace de archivos nuevos aprobados. Los primeros intentos cancelaron casos por EACCES/ECONNREFUSED; el usuario inició únicamente su contenedor ADR Cross existente y la integración posterior pasó. Codex no modificó Docker. Evidencia y limitaciones en `docs/architecture/NP-003.7C2C-local-session-persistence.md`.
+
+Entrega sin commit: 8 archivos modificados y 7 nuevos, sin stage, exclusivamente bajo backend y docs; rama y HEAD base conservados. No se validó borrado eventual TTL ni persistencia tras reiniciar Docker. Siguiente incremento recomendado: aprobar la frontera criptográfica y su modelo de amenazas antes de identidad real o endpoints.
+
+No se modificaron frontend, CDK, Docker ni dependencias; no se accedió a LCM ni a AWS remoto. No se ejecutó commit, push o despliegue. Presupuesto AWS objetivo máximo: **US$ 20 mensuales**. Siguen pendientes criptografía real, Cognito, cookies, CSRF operativo y seguridad productiva.
+
 ## Resumen de cierre
 
 NP-002.10 completó el cierre documental de NP-002. NP-003.1, NP-003.2, NP-003.3, NP-003.4A, NP-003.4B, NP-003.5, NP-003.6V, NP-003.7A y NP-003.7B están cerrados técnicamente a nivel local en la rama `np-003-public-portal`. El portal público conserva su shell, rutas, SEO, foco de navegación y menú móvil accesible. El portal privado conserva un scaffold visual no operativo: `/portal` es informativo, las rutas privadas futuras no están registradas y no existen autenticación, autorización, APIs, datos personales ni operaciones de negocio. El build de producción y las 108/108 pruebas locales están aprobados. La revisión visual humana, la auditoría WCAG 2.2 AA, Cognito, la autorización backend, la validación de datos oficiales, el dominio, el sitemap, la publicación y el despliegue siguen pendientes. No se ha ejecutado ningún despliegue AWS. El presupuesto máximo objetivo se mantiene en **US$ 20 mensuales**.
