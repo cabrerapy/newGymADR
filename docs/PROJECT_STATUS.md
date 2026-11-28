@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## NP-003.7C.2F-CLOSE — Consolidación local — 2026-11-28
+
+Rama feature/codex; HEAD inicial ea78bb62b09bf13b1337b3474f3bb152a280678d, consolidación válida de 2E. Inventario inicial: once archivos nuevos y este documento modificado, sin staged. np-003-public-portal (89a72b0) es ancestro; ningún commit exclusivo de esa rama y uno de feature al inicio. Referencias remotas locales: feature coincidente; rama anterior tres commits por delante, todos incluidos en feature. Sin fetch, no se afirma frescura del servidor remoto.
+
+Cierre revalidado sin modificar fuentes: typecheck/build exit 0, **103/103 unitarias**, **16/16 integraciones locales**, smoke ESM, diff/whitespace y revisión acotada de secretos aprobados. Preflight read-only de tabla ADR existente; sin cambios de esquema, TTL o Docker. Sin datos reales de usuarios, endpoints de autenticación o persistencia OIDC operativa.
+
+Commit técnico ca7a00fa622c2233d48d5b51cc8edd6cad50d1c5, `feat(backend): implement BFF session transport and CSRF contracts`, únicamente diez archivos backend. Este estado y el documento 2F se consolidan separadamente en `docs: document NP-003.7C2F session transport security`; su hash y árbol final se verifican después del commit. Sin duplicar 2E, push, cambio de rama, merge, AWS remoto o despliegue.
+
+Preparación 2G analizada en docs/architecture/NP-003.7C2F-session-transport-csrf.md: persistencia state/nonce/PKCE, CAS, replay, resultados inciertos, custodia/AAD preauth, HTTPS y decisiones Cognito. Sin implementación 2G. Mantener feature/codex activa; no hace falta merge de la rama anterior. Resolver esquema, claves, dominio, proveedor e identidad/autorización antes del flujo real y comprobar presupuesto total máximo **US$ 20/mes**. Los apartados siguientes conservan entregas históricas anteriores al cierre.
+
+## NP-003.7C.2F — Transporte local de sesión y CSRF — 2026-11-28
+
+El usuario consolidó 2E en `ea78bb62b09bf13b1337b3474f3bb152a280678d` (`ajustes llevados por codex`) y comunicó cambio/publicación de rama `feature/codex`, upstream local `origin/feature/codex`. Se aceptó esa nueva base tras detener el preflight por el cambio de HEAD y verificar los catorce archivos exactos de 2E. No se recrearon los dos commits inicialmente previstos ni se reescribió historial. Codex no ejecutó push. Se confirmó árbol limpio antes de 2F.
+
+Revalidación de 2E: 78/78 unitarias, typecheck y build aprobados, 16/16 integraciones locales. 2F añade solo componentes puros de cookies Host (sesión Strict y OIDC Lax), parser/borrado sin degradación, Origin/CORS explícitos sin wildcard credencial, pruebas CSRF HMAC ligadas a sesión/usuario/gimnasio/csrfVersion y contratos OIDC/PKCE con transición local e interfaz de consumo CAS. No registra rutas, emite cookies HTTP, autentica usuarios ni implementa persistencia OIDC.
+
+Validación final verificada: `npm run typecheck` exit 0, `npm test` **103/103**, `npm run build` exit 0, smoke ESM/NodeNext compilado aprobado y **16/16 integraciones de sesiones 2C**. Cada integración fue precedida de preflight read-only de `127.0.0.1:8001` y tabla existente `adr-cross-auth-local`, sin crear tablas ni cambiar esquema/TTL; solo fixtures propios de la suite. Contratos/fuentes de 2C, primitivas 2E, frontend, infra/CDK, Docker y dependencias permanecen sin cambios.
+
+2F queda sin stage ni commit: once archivos nuevos y este documento modificado; HEAD sigue `ea78bb62b09bf13b1337b3474f3bb152a280678d`. Diff/whitespace y revisión acotada de patrones de secretos aprobados, sin candidatos detectados. Evidencia, limitaciones de parser/browser y contrato de custodia en `docs/architecture/NP-003.7C2F-session-transport-csrf.md`. Una transición pura no impide replay entre dos snapshots pending: el CAS persistente está pendiente. No hay login, Cognito, JWT, endpoints nuevos, KMS/Secrets Manager o CSRF operativo integrado; no se accedió a LCM ni AWS remoto, ni se ejecutó push/deploy. Presupuesto objetivo máximo **US$ 20/mes**. Dominios y precios regionales siguen pendientes; NP-003.7C.2G no iniciado. Los apartados inferiores conservan historia previa.
+
 ## NP-003.7C.2E — Fundación criptográfica local — 2026-11-28
 
 Se consolidó únicamente el documento 2D en `89a72b0afd414889700a504c1cb54665d6a1d38b`, `docs: define NP-003.7C2D cryptographic security model`, desde HEAD `4ec99d4c03b3198103769906b2d3b3b8ff5be9e5`, manteniendo rama `np-003-public-portal`. Se confirmó árbol limpio antes de implementar 2E; no se reescribió historial ni se cambió configuración Git.
