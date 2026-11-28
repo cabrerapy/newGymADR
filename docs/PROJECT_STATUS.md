@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## NP-003.7C.2E — Fundación criptográfica local — 2026-11-28
+
+Se consolidó únicamente el documento 2D en `89a72b0afd414889700a504c1cb54665d6a1d38b`, `docs: define NP-003.7C2D cryptographic security model`, desde HEAD `4ec99d4c03b3198103769906b2d3b3b8ff5be9e5`, manteniendo rama `np-003-public-portal`. Se confirmó árbol limpio antes de implementar 2E; no se reescribió historial ni se cambió configuración Git.
+
+2E añade módulos aislados de node:crypto: identificadores CSPRNG de 256 bits, codecs canónicos separados de sesión/OIDC, HMAC-SHA-256 con propósito/kid/framing, proveedor explícito y keyring solo en memoria, y AES-256-GCM local con nonce de 96 bits, tag de 128 bits y AAD de contexto. No hay claves por defecto ni material secreto persistido. La protección de nonces es acotada por instancia, no una garantía distribuida o entre reinicios.
+
+Validación verificada con Node `v24.16.0`: typecheck exit 0, **78/78 unitarias**, build exit 0, smoke ESM compilado aprobado y **16/16 integraciones de sesiones 2C**. El preflight read-only comprobó exclusivamente `127.0.0.1:8001`, tabla existente `adr-cross-auth-local` ACTIVE y TTL esperado. La suite solo usó sus fixtures, sin crear tablas, migrar ni cambiar esquema/TTL. Se preservaron contratos, helpers y persistencia synthetic de 2C sin modificaciones; el puente persistente nuevo queda en una interfaz, pendiente de decisiones aprobadas.
+
+Entrega 2E sin stage ni commit: trece archivos nuevos y un modificado (este estado), con módulos/pruebas y documento `docs/architecture/NP-003.7C2E-local-cryptographic-foundation.md`. `git diff --check`, whitespace de nuevos y revisión acotada de patrones de secretos aprobados sin candidatos detectados. No se modificaron frontend, infra/CDK, Docker, scripts o dependencias; no hubo acceso a LCM ni AWS remoto, push o despliegue. No existen login, cookies, CSRF operativo, JWT, tokens Cognito ni endpoints nuevos. Siguen pendientes KMS/custodia real, unicidad distribuida de nonces, mapper/autoridad de seguridad persistente y flujo browser. Presupuesto AWS objetivo máximo **US$ 20/mes**. Los apartados inferiores conservan el estado histórico anterior.
+
 ## Consolidación local NP-003.7C.2C — 2026-11-28
 
 Se revalidaron `npm run typecheck` (exit 0), `npm test` (**48/48**), `npm run build` (exit 0) y `npm run test:integration:sessions:local` (**16/16**, exit 0), exclusivamente con `127.0.0.1:8001` y `adr-cross-auth-local`. `git diff --check` y whitespace de archivos nuevos/documentales aprobados. La revisión acotada de los quince archivos no detectó secretos reales. No se modificaron fuentes backend para cerrar este incremento.
