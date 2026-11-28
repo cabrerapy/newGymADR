@@ -17,6 +17,13 @@ const sensitivePayload = [
   'stack trace',
 ].join(' ');
 
+test('invalid requests are 400 while absent or unusable sessions remain 401', () => {
+  assert.equal(createAuthError('INVALID_REQUEST').status, 400);
+  for (const code of ['AUTH_REQUIRED', 'SESSION_EXPIRED', 'SESSION_REVOKED'] as const) {
+    assert.equal(createAuthError(code).status, 401);
+  }
+});
+
 test('13. maps a missing identity to a safe 401 error', () => {
   const error = authErrorFromAuthorizationDecision({
     allowed: false,

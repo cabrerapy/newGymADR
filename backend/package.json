@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:integration:dynamodb:local": "node --import tsx --test tests/dynamodb-local.integration.ts",
+    "test:integration:sessions:local": "node --import tsx --test tests/session-repository.integration.ts",
     "initialize:dynamodb:local": "tsx scripts/initialize-dynamodb-local.ts"
   },
   "devDependencies": {

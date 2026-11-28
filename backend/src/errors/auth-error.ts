@@ -33,7 +33,7 @@ const statuses: Readonly<Record<AuthErrorCode, AuthErrorContract['status']>> = {
   OUT_OF_SCOPE: 403,
   RESOURCE_NOT_FOUND: 404,
   FORBIDDEN: 403,
-  INVALID_REQUEST: 401,
+  INVALID_REQUEST: 400,
   UNAVAILABLE: 503,
   INTERNAL_ERROR: 500,
 };

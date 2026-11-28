@@ -24,6 +24,7 @@ export type SessionRevocationReason =
   | 'logout'
   | 'user-disabled'
   | 'security-incident'
+  | 'rotation'
   | 'administrator';
 
 export interface SessionRevocation {
@@ -46,6 +47,10 @@ export interface SessionRecord {
   readonly sessionIdHash: string;
   readonly cognitoSubHash: string;
   readonly applicationUserId: string;
+  /** Verified binding; never taken from a browser request. */
+  readonly gymId: string;
+  /** Independent of optimistic concurrency: activity must not rotate CSRF. */
+  readonly csrfVersion: number;
   readonly status: SessionRecordStatus;
   readonly version: number;
   readonly createdAt: Date;
@@ -76,27 +81,27 @@ export interface SessionRotationInput {
 }
 
 export interface SessionRepository {
-  /** Creates a session with a uniqueness condition on its opaque identifier hash. */
+  /** Creates uniquely at version=1, csrfVersion=1. No upsert on collision. */
   create(input: CreateSessionInput): Promise<SessionRecord>;
 
-  /** Reads a session without treating a missing item as an authenticated identity. */
+  /** Consistent metadata read; null means absent. Invalid data/storage errors reject. */
   get(sessionIdHash: string): Promise<SessionRecord | null>;
 
-  /** Atomically records activity and idle expiry for the expected version. */
+  /** Active, unexpired sessions only. Advances version, preserves CSRF and absolute limit. */
   touch(
     sessionIdHash: string,
     expectedVersion: number,
     input: SessionTouchInput,
   ): Promise<SessionRecord>;
 
-  /** Revokes only the requested version using a conditional write. */
+  /** Advances both versions; exact repeat at current revoked version is a no-op. */
   revoke(
     sessionIdHash: string,
     expectedVersion: number,
     revocation: SessionRevocation,
   ): Promise<SessionRecord>;
 
-  /** Rotates a session only when the caller still owns the expected version. */
+  /** Atomic old-revoke/new-create; bound identity and absolute limit must not change. */
   rotate(
     sessionIdHash: string,
     expectedVersion: number,

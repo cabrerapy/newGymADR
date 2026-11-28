@@ -34,6 +34,7 @@ export function isSessionExpired(
   now: Date = new Date(),
 ): boolean {
   return (
+    !isDate(now) ||
     session.status === 'expired' ||
     now.getTime() >= getEffectiveExpiresAt(session.expiration).getTime()
   );
@@ -66,13 +67,15 @@ export function toSessionContext(
   identity?: SessionContext['identity'],
   now: Date = new Date(),
 ): SessionContext {
+  const boundIdentity = identity?.applicationUserId === session.applicationUserId &&
+    identity?.gymId === session.gymId ? identity : undefined;
   return {
     sessionIdHash: session.sessionIdHash,
     status: getSessionStatus(session, now),
-    identity,
+    identity: boundIdentity,
     expiration: session.expiration,
     revocation: session.revocation,
     version: session.version,
-    csrfVersion: session.version,
+    csrfVersion: session.csrfVersion,
   };
 }

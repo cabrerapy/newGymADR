@@ -15,7 +15,7 @@ export type AuthErrorCode =
 
 export interface AuthErrorContract {
   readonly code: AuthErrorCode;
-  readonly status: 401 | 403 | 404 | 500 | 503;
+  readonly status: 400 | 401 | 403 | 404 | 500 | 503;
   readonly message: string;
   readonly retryable: boolean;
   readonly requestId?: string;

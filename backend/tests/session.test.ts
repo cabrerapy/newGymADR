@@ -29,6 +29,8 @@ function record(
     sessionIdHash: 'synthetic-session-hash',
     cognitoSubHash: 'synthetic-sub-hash',
     applicationUserId: 'synthetic-user-id',
+    gymId: 'synthetic-gym-a',
+    csrfVersion: 3,
     status: 'active',
     version: 1,
     createdAt,
@@ -127,7 +129,8 @@ test('session context exposes only the future adapter identity projection', () =
   assert.equal(context.sessionIdHash, session.sessionIdHash);
   assert.equal(context.status, 'active');
   assert.equal(context.identity, identity);
-  assert.equal(context.csrfVersion, session.version);
+  assert.equal(context.csrfVersion, 3);
+  assert.notEqual(context.csrfVersion, session.version);
   assert.equal(context.expiration, session.expiration);
 });
 
@@ -135,3 +138,19 @@ test('session context exposes only the future adapter identity projection', () =
 function getSessionExpiresAtForTest(session: SessionRecord): string {
   return getEffectiveExpiresAt(session.expiration).toISOString();
 }
+
+test('an invalid current clock fails closed', () => {
+  assert.equal(isSessionActive(record(), new Date(NaN)), false);
+});
+
+test('context does not attach a different user or gym to a session', () => {
+  const identity = {
+    applicationUserId: 'synthetic-user-id', cognitoSub: 'synthetic-sub',
+    roles: ['STUDENT'] as const, gymId: 'synthetic-gym-a', capabilities: [],
+  };
+  for (const patch of [
+    { applicationUserId: 'synthetic-other-user' }, { gymId: 'synthetic-other-gym' },
+  ]) {
+    assert.equal(toSessionContext(record(), { ...identity, ...patch }).identity, undefined);
+  }
+});
