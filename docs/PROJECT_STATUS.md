@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Cierre NP-003.7C.2H — 2026-11-28
+
+Preflight conforme en feature/codex desde a668062: siete nuevos y seis modificados esperados, índice vacío, sin cambios inesperados ni candidatos de secretos en revisión acotada. Revalidación: typecheck/build aprobados, 135/135 unitarias, 16/16 sesiones, 18/18 OIDC y 14/14 preauth. Diff/whitespace de nuevos aprobados. Solo tabla ADR local existente y fixtures propios, sin cambios de esquema/TTL, frontend, infra o Docker.
+
+Commit técnico local 1704b6b985895e03527aa11ca3693fdb0d0d1e98, `feat(backend): harden OIDC preauthentication flows`, únicamente once archivos backend. Este estado y documento 2H se consolidan en `docs: document NP-003.7C2H preauthentication hardening`; se verifica después su hash y árbol limpio antes de la revisión documental 2I. Sin cambios de código en el cierre, push, cambio de rama o reescritura de historial. Los apartados inferiores conservan las entregas históricas anteriores.
+
+## NP-003.7C.2H — Endurecimiento local de preautenticación — 2026-11-28
+
+2G cerrado en feature/codex con commits 7237b6934fd5b65e4205aa7bcaa0a0d9fd66eee6 (técnico) y a668062ddc456de4f7f60524b34ceea38ae44fb0 (documental). Árbol limpio confirmado antes de empezar 2H. HEAD final conservado a668062; 2H queda sin stage ni commit, exclusivamente backend/docs.
+
+Se añade vault PKCE sintético con AES-256-GCM y AAD preauth sin usuario/gimnasio inventados, claves separadas pkce-envelope/oidc-browser-slot, lookup HMAC versionado de state y slot vigente por binding. Inicio/sustitución y consumo/cierre coordinan slot, registro 2G y vault mediante transacciones condicionales locales. Solo el primer ganador recibe un Buffer temporal de PKCE; el commit retira ciphertext. Reconciliación entrega recibos sin secretos o cierra pending, sin recuperar material consumido. Restore parcial y epoch ajeno se rechazan; no se garantiza protección ante rollback coherente de toda la base bajo el mismo epoch.
+
+Resultados verificados: typecheck/build exit 0, **135/135 unitarias** (15 nuevas), **16/16 integraciones de sesiones**, **18/18 OIDC** y **14/14 preauth**. Smoke ESM aprobado; 44 módulos compilados sin ciclos runtime. Solo 127.0.0.1:8001/adr-cross-auth-local, preflight read-only y limpieza comprobada de fixtures propios. Contratos 2B/2C/2F/2G preservados y extensiones 2E aditivas, sin dependencias nuevas. Evidencia y límites en docs/architecture/NP-003.7C2H-oidc-preauthentication-hardening.md.
+
+Pendientes antes de Cognito: emisión confiable/renovación del binding y CSRF preauth, dominio/HTTPS, custodia productiva/rotación/nonces, autoridad externa de epoch/restore, record MAC y validación JWT/proveedor/identidad backend. La política implementada es un intento por binding, sin afirmar reconocimiento del navegador físico. No hay login, endpoints /auth o /me, cookies de servidor, JWT, usuarios reales o recursos Cognito. Sin cambios de frontend/SEO/infra/CDK/Docker/tablas/TTL, sin acceso a LCM/AWS remoto, instalaciones, push o deploy. Presupuesto máximo objetivo **US$ 20/mes**, pendiente de validación del costo total productivo. Los apartados inferiores conservan historia previa.
+
+Verificación Git final de 2H: siete nuevos y seis modificados esperados, índice vacío y HEAD a668062 conservado. Diff/whitespace explícito de todos los nuevos/modificados aprobados; sin candidatos de secretos en la revisión acotada de patrones. Dependencias y lockfile sin cambios; servidor app/main sin importar los módulos nuevos.
+
 ## Cierre NP-003.7C.2G — 2026-11-28
 
 Preflight conforme en feature/codex desde 61b35ab: inventario exacto de seis nuevos/dos modificados, sin staged ni cambios inesperados. Typecheck/build aprobados; 120/120 unitarias, 16/16 integraciones de sesiones, 18/18 OIDC; diff y whitespace de nuevos aprobados. Sin candidatos de secretos en revisión acotada ni cambios de fuentes durante el cierre. Solo tabla ADR local existente y fixtures propios, sin cambios de esquema/TTL.
