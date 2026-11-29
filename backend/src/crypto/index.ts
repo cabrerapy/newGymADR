@@ -9,3 +9,4 @@ export { LocalStorageLocator, validateStorageLocator } from './storage-locator.j
 export { LocalAesGcm, MAX_LOCAL_NONCES_PER_KEY, MAX_LOCAL_PLAINTEXT_BYTES } from './local-aes-gcm.js';
 export type { LocalTokenEnvelope } from './local-aes-gcm.js';
 export type { SessionCryptoBinding, SessionCryptoPort } from './session-crypto-port.js';
+export type { PreauthenticationBinding } from './preauthentication-binding.js';

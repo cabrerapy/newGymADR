@@ -61,6 +61,20 @@ export class LocalStorageLocator {
   deriveSessionLocator(identifier: string): Promise<string> { return this.derive(identifier, 'session'); }
   deriveOidcTransactionLocator(identifier: string): Promise<string> { return this.derive(identifier, 'oidc-transaction'); }
 
+  /** Independent key purpose and framing; browser cookie is never persisted. */
+  async deriveOidcBrowserSlot(identifier: string): Promise<string> {
+    let secret: Buffer | undefined, message: Buffer | undefined;
+    try {
+      const parsed = parseIdentifier(identifier, 'oidc-transaction');
+      secret = parsed.randomBytes;
+      const lease = await this.#provider.getReadKey('oidc-browser-slot', parsed.keyId, clockTimestamp(this.#clock));
+      assertLease(lease, 'oidc-browser-slot', parsed.keyId, clockTimestamp(this.#clock), false);
+      message = encodeDomain(['adr-cross', 'local-test', 'oidc-browser-slot', '1', parsed.keyId, secret]);
+      return `BROWSER#v1#${parsed.keyId}#${createHmac('sha256', lease.key).update(message).digest('hex')}`;
+    } catch (error) { throw cryptoFailure(error); }
+    finally { secret?.fill(0); message?.fill(0); }
+  }
+
   private async verify(identifier: string, locator: string, kind: IdentifierKind): Promise<boolean> {
     try {
       validateStorageLocator(locator, kind);

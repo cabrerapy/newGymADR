@@ -2,7 +2,7 @@ import { KeyObject } from 'node:crypto';
 import { CryptoBoundaryError } from './crypto-error.js';
 import { assertKeyId } from './encoding.js';
 
-export type CryptoPurpose = 'session-lookup' | 'oidc-lookup' | 'token-envelope';
+export type CryptoPurpose = 'session-lookup' | 'oidc-lookup' | 'token-envelope' | 'oidc-browser-slot' | 'pkce-envelope';
 export type KeyState = 'active' | 'read-only' | 'revoked' | 'unavailable';
 
 export interface KeyLease {
@@ -27,7 +27,7 @@ export interface LocalCryptoNamespace {
 }
 
 export function assertPurpose(purpose: unknown): asserts purpose is CryptoPurpose {
-  if (typeof purpose !== 'string' || !['session-lookup', 'oidc-lookup', 'token-envelope'].includes(purpose)) {
+  if (typeof purpose !== 'string' || !['session-lookup', 'oidc-lookup', 'token-envelope', 'oidc-browser-slot', 'pkce-envelope'].includes(purpose)) {
     throw new CryptoBoundaryError('INVALID_KEY');
   }
 }

@@ -2,9 +2,10 @@ import crypto from 'node:crypto';
 import { clockTimestamp, cryptoFailure, CryptoBoundaryError } from './crypto-error.js';
 import { assertKeyId, decodeCanonicalBase64url, encodeDomain } from './encoding.js';
 import {
-  assertLease, assertLocalProvider, type KeyProvider, type LocalCryptoNamespace,
+  assertLease, assertLocalProvider, type KeyProvider, type LocalCryptoNamespace, type CryptoPurpose,
 } from './key-provider.js';
 import { encodeSessionBinding, type SessionCryptoBinding } from './session-crypto-port.js';
+import { encodePreauthenticationBinding, type PreauthenticationBinding } from './preauthentication-binding.js';
 
 export const MAX_LOCAL_PLAINTEXT_BYTES = 24_576;
 export const MAX_LOCAL_NONCES_PER_KEY = 10_000;
@@ -73,6 +74,14 @@ export class LocalAesGcm {
   }
 
   async seal(payload: Buffer, binding: SessionCryptoBinding): Promise<LocalTokenEnvelope> {
+    return this.sealBound(payload, () => encodeSessionBinding(binding), 'local-token-envelope', 'token-envelope');
+  }
+
+  async sealPreauthentication(payload: Buffer, binding: PreauthenticationBinding): Promise<LocalTokenEnvelope> {
+    return this.sealBound(payload, () => encodePreauthenticationBinding(binding), 'local-pkce-envelope', 'pkce-envelope');
+  }
+
+  private async sealBound(payload: Buffer, encode: () => Buffer, domain: string, purpose: CryptoPurpose): Promise<LocalTokenEnvelope> {
     let plaintext: Buffer | undefined;
     let nonce: Buffer | undefined;
     let bindingBytes: Buffer | undefined;
@@ -82,11 +91,11 @@ export class LocalAesGcm {
         throw new CryptoBoundaryError('INVALID_INPUT');
       }
       plaintext = Buffer.from(payload);
-      bindingBytes = encodeSessionBinding(binding);
-      const lease = await this.#provider.getActiveKey('token-envelope', clockTimestamp(this.#clock));
-      assertLease(lease, 'token-envelope', undefined, clockTimestamp(this.#clock), true);
+      bindingBytes = encode();
+      const lease = await this.#provider.getActiveKey(purpose, clockTimestamp(this.#clock));
+      assertLease(lease, purpose, undefined, clockTimestamp(this.#clock), true);
       nonce = this.nonce(lease.keyId);
-      aad = encodeDomain(['local-token-envelope', '1', 'AES-256-GCM', '1', lease.keyId, bindingBytes]);
+      aad = encodeDomain([domain, '1', 'AES-256-GCM', '1', lease.keyId, bindingBytes]);
       const cipher = crypto.createCipheriv('aes-256-gcm', lease.key, nonce, { authTagLength: 16 });
       cipher.setAAD(aad);
       const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
@@ -98,16 +107,24 @@ export class LocalAesGcm {
   }
 
   async open(value: unknown, expectedBinding: SessionCryptoBinding): Promise<Buffer> {
+    return this.openBound(value, () => encodeSessionBinding(expectedBinding), 'local-token-envelope', 'token-envelope');
+  }
+
+  async openPreauthentication(value: unknown, expectedBinding: PreauthenticationBinding): Promise<Buffer> {
+    return this.openBound(value, () => encodePreauthenticationBinding(expectedBinding), 'local-pkce-envelope', 'pkce-envelope');
+  }
+
+  private async openBound(value: unknown, encode: () => Buffer, domain: string, purpose: CryptoPurpose): Promise<Buffer> {
     let partial: Buffer | undefined;
     let tail: Buffer | undefined;
     let bindingBytes: Buffer | undefined;
     let aad: Buffer | undefined;
     try {
       const envelope = parseEnvelope(value);
-      bindingBytes = encodeSessionBinding(expectedBinding);
-      const lease = await this.#provider.getReadKey('token-envelope', envelope.keyId, clockTimestamp(this.#clock));
-      assertLease(lease, 'token-envelope', envelope.keyId, clockTimestamp(this.#clock), false);
-      aad = encodeDomain(['local-token-envelope', '1', 'AES-256-GCM', '1', envelope.keyId, bindingBytes]);
+      bindingBytes = encode();
+      const lease = await this.#provider.getReadKey(purpose, envelope.keyId, clockTimestamp(this.#clock));
+      assertLease(lease, purpose, envelope.keyId, clockTimestamp(this.#clock), false);
+      aad = encodeDomain([domain, '1', 'AES-256-GCM', '1', envelope.keyId, bindingBytes]);
       const decipher = crypto.createDecipheriv('aes-256-gcm', lease.key,
         Buffer.from(envelope.nonce, 'base64url'), { authTagLength: 16 });
       decipher.setAAD(aad);
