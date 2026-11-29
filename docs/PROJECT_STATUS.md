@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Cierre NP-003.7C.2G — 2026-11-28
+
+Preflight conforme en feature/codex desde 61b35ab: inventario exacto de seis nuevos/dos modificados, sin staged ni cambios inesperados. Typecheck/build aprobados; 120/120 unitarias, 16/16 integraciones de sesiones, 18/18 OIDC; diff y whitespace de nuevos aprobados. Sin candidatos de secretos en revisión acotada ni cambios de fuentes durante el cierre. Solo tabla ADR local existente y fixtures propios, sin cambios de esquema/TTL.
+
+Commit técnico 7237b6934fd5b65e4205aa7bcaa0a0d9fd66eee6, `feat(backend): implement local OIDC transaction persistence`, únicamente seis archivos backend. Este estado y documento 2G se consolidan en `docs: document NP-003.7C2G OIDC transaction persistence`, con verificación posterior de hash y árbol limpio antes de 2H. Sin push, cambio de rama o reescritura. Los apartados inferiores conservan la entrega original anterior al cierre.
+
+## NP-003.7C.2G — Persistencia OIDC sintética local — 2026-11-28
+
+Preflight conforme: feature/codex, HEAD `61b35ab9d52cdb3033c2d06a7658d4afc15d57de`, upstream origin/feature/codex, commits 2F presentes y árbol inicial limpio. Se revisaron arquitectura 2A/2C/2D/2E/2F y contratos/pruebas existentes. Rama y HEAD conservados, sin fetch, stage ni commits nuevos.
+
+Se añade entidad OIDC_TX diferenciada de sesiones en la tabla existente adr-cross-auth-local, exclusivamente 127.0.0.1:8001. Validación estricta sintética, pending a consumed/expired/failed terminal, consumo CAS con pruebas 2F de state/navegador y cerca de contexto completo, retención fija de 24 horas después de expiresAt y reconciliación conservadora mediante recibos sin material secreto. Una escritura tardía no puede sobreescribir un cierre que ganó CAS. Consumo único autoritativo no equivale a efectos externos exactamente una vez.
+
+Resultados verificados: typecheck/build exit 0; **120/120 unitarias** (17 nuevas), **16/16 integraciones de sesiones**, **18/18 nuevas integraciones OIDC** con clientes independientes, limpieza comprobada de fixtures propios y preflight solo lectura. Smoke ESM compilado, diff/whitespace explícito de nuevos y revisión acotada de patrones de secretos aprobados. Fuentes/contratos 2C/2E/2F preservados. Cambios: dos módulos, tres archivos de pruebas, documento 2G nuevos; package.json solo añade script OIDC, y este estado actualizado. Sin dependencias instaladas.
+
+Documento: docs/architecture/NP-003.7C2G-oidc-local-transaction-persistence.md. El verificador PKCE no se persiste; solo handle sintético y challenge, MACs sin raw state/nonce/cookie. Pendientes: custodia/AAD preauth, lookup HMAC de state y slot global de intento vigente, record MAC/rollback, HTTPS/dominio, proveedor/JWT e identidad real. OidcTransactionPort 2F se mantiene como seam; el nuevo contrato local exige pruebas y retención adicionales.
+
+Sin autenticación operativa, endpoints nuevos, login/callback/Cognito, JWT, cookies de servidor o usuarios reales. Sin acceso a LCM/AWS remoto, cambios en frontend/SEO/infra/CDK/Docker, adr-cross-main o esquema/TTL de tablas; sin push/deploy. Presupuesto objetivo máximo **US$ 20/mes**, no validado mediante precios remotos. No se inicia 2H. Los apartados inferiores conservan historia previa.
+
 ## NP-003.7C.2F-CLOSE — Consolidación local — 2026-11-28
 
 Rama feature/codex; HEAD inicial ea78bb62b09bf13b1337b3474f3bb152a280678d, consolidación válida de 2E. Inventario inicial: once archivos nuevos y este documento modificado, sin staged. np-003-public-portal (89a72b0) es ancestro; ningún commit exclusivo de esa rama y uno de feature al inicio. Referencias remotas locales: feature coincidente; rama anterior tres commits por delante, todos incluidos en feature. Sin fetch, no se afirma frescura del servidor remoto.
