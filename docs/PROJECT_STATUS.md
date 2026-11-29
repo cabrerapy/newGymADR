@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Consolidación documental NP-003.7C.2I — 2026-11-28
+
+Preflight conforme en feature/codex, HEAD ebb97722b9cb44207cbc54efe0b9e1d8e492c0c8; commits 1704b6b/ebb9772 verificados. Solo documento 2I nuevo y este estado modificado, índice vacío. Hallazgos críticos/altos revisados y preservados; diff/whitespace y revisión acotada de secretos aprobados. Se consolidan exclusivamente ambos documentos en `docs: complete NP-003.7C2I BFF security audit`, verificando después hash/árbol limpio antes de implementar 2J. Sin cambios backend, push, cambio de rama o reescritura. Los apartados inferiores conservan entregas anteriores.
+
+## NP-003.7C.2I — Auditoría de integración BFF — 2026-11-28
+
+2H consolidado en feature/codex: commit técnico 1704b6b985895e03527aa11ca3693fdb0d0d1e98 y documental ebb97722b9cb44207cbc54efe0b9e1d8e492c0c8. Preflight desde a668062 conforme con siete nuevos/seis modificados esperados; árbol limpio confirmado antes de Fase B. Revalidación real: typecheck/build exit 0, 135/135 npm test (incluye tres HTTP de health/404/405), 16/16 sesiones, 18/18 OIDC, 14/14 preauth. Solo DynamoDB ADR local, preflight read-only, fixtures propios; sin cambios de esquema/TTL.
+
+2I es exclusivamente documental y de revisión de 2B–2H: no modifica backend ni añade pruebas/rutas. Informe docs/architecture/NP-003.7C2I-bff-integration-security-review.md con matriz de quince componentes/contratos, secuencia conceptual A–N, fallos críticos, dominios/cookies, custodia/IAM/costos y criterios de salida. Las pruebas del cierre corresponden a las mismas fuentes auditadas.
+
+Conclusión: **no habilitar todavía login real/Cognito**. Bloqueos críticos de identidad/JWT y custodia/restore productivos; altos de mapper sesión/CSRF, intención/binding preauth, finalización cercada tras exchange, refresh/revocación, WOD/reglas de dominio y borde/caché/errores/logs. El consumo único de PKCE y CAS locales están probados; no garantizan efectos externos exactamente una vez ni frescura tras rollback total con el mismo epoch. AuthenticatedIdentity es un tipo y authorize depende de usuario/recurso confiables; ResourceContext no implementa fecha/publicación WOD.
+
+Recomendación de diseño: mismo origen HTTPS para BFF, keyring HMAC custodiado y claves independientes, envelope con DEK por payload/KMS sujeto a aprobación de custodia/costos, y epoch autoritativo externo al backup. Sin cotizaciones regionales inventadas: objetivo habitual menor a US$ 15/mes y máximo US$ 20 requieren estimación total posterior. Próximo incremento propuesto: contrato/finalización local de sesión protegida y receipts con CAS de intento/epoch, después de aprobar sus dependencias; no iniciado.
+
+HEAD final conserva ebb97722b9cb44207cbc54efe0b9e1d8e492c0c8. Para 2I solo quedan este estado modificado y el documento nuevo, sin stage/commit. Sin AWS remoto, LCM, frontend, cambios CDK/Docker, instalaciones, push o despliegues. Los apartados inferiores conservan historia previa.
+
+Control final de 2I: diff/whitespace explícito aprobados e índice vacío; backend/frontend/infra idénticos a HEAD. Revisión acotada de patrones en fuentes/pruebas backend y docs sin candidatos de credenciales AWS, claves privadas o JWT; no constituye una certificación exhaustiva de secretos.
+
 ## Cierre NP-003.7C.2H — 2026-11-28
 
 Preflight conforme en feature/codex desde a668062: siete nuevos y seis modificados esperados, índice vacío, sin cambios inesperados ni candidatos de secretos en revisión acotada. Revalidación: typecheck/build aprobados, 135/135 unitarias, 16/16 sesiones, 18/18 OIDC y 14/14 preauth. Diff/whitespace de nuevos aprobados. Solo tabla ADR local existente y fixtures propios, sin cambios de esquema/TTL, frontend, infra o Docker.
