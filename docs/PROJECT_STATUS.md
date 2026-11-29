@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Cierre NP-003.7C.2K — 2026-11-29
+
+Preflight en feature/codex, HEAD 5f6c0a4875e14af1c44a594a2f0ea7db4581b9cc: exactamente documento 2K nuevo y este estado modificado, índice vacío. Solicitud nueva completa el alcance truncado anterior. Se completan secciones 12–16: matriz D01–D12 con alternativas, recomendación, fundamento, economía, riesgo, responsable, estado y dependencia; plan incremental, criterios NO-GO Cognito y riesgos residuales. Ningún servicio/dominio/costo aprobado. Presupuesto de aplicación completa aún sin tarifas verificadas; restauración total y efectos/respuestas inciertos siguen limitaciones explícitas. Solo dos documentos autorizados para commit de cierre; árbol limpio se verifica antes de 2L. Apartados inferiores conservan historia anterior.
+
+
+## NP-003.7C.2K — Custodia, epoch y retención — 2026-11-29
+
+2J cerrado en feature/codex desde 9912c22: commit técnico 854f337f4e2ee1cb523df4e5cc633221caacdca6 y documental 5f6c0a4875e14af1c44a594a2f0ea7db4581b9cc. Preflight exacto de siete nuevos/tres modificados, sin secretos candidatos en revisión acotada; typecheck/build aprobados, 149/149 npm test y 16/16 sesiones, 18/18 OIDC, 14/14 preauth, 17/17 finalización. Diff/whitespace aprobados; solo tabla ADR local existente y fixtures propios. Árbol limpio antes de 2K.
+
+2K es solo análisis/documentación: docs/architecture/NP-003.7C2K-key-custody-epoch-retention.md propone keyring HMAC custodiado, DEK por envelope/KMS y control persistente de epoch fuera del restore auth; compara alternativas, separa cifrado/custodia/rotación/autorización y define IAM, fallos y recuperación conservadora con reautenticación masiva. Matriz de retención por dependencias/retiro probado, sin habilitar TTL prematuro de fences; protocolo futuro refresh/logout y topología same-origin HTTPS. Sin implementación ni cambios de infraestructura.
+
+Escenarios bajo uso/crecimiento calculados determinísticamente con cargas y fórmulas, sin tarifas/cuentas remotas o descuentos gratuitos asumidos. Objetivo habitual <US$ 15/mes y máximo US$ 20/mes siguen pendientes de cotización total por región/tier/tráfico/custodia y costos compartidos. No se afirma protección ante rollback total de datos y autoridad juntos ni preparación para Cognito/login real.
+
+El adjunto recibido termina en «12. Decisiones bloqueantes — Preparar»; se pidió el resto y se cubrieron los puntos completos recibidos más una matriz de decisiones de ese alcance. No se presuponen instrucciones faltantes. HEAD final 5f6c0a4875e14af1c44a594a2f0ea7db4581b9cc; solo documento 2K nuevo y este estado modificado, sin stage/commit. Sin código nuevo en Fase B, dependencias, AWS remoto, LCM, frontend/infra/CDK/Docker, push o despliegue. Los apartados inferiores conservan historia previa.
+
 ## Cierre NP-003.7C.2J — 2026-11-29
 
 Preflight conforme en feature/codex desde 9912c22: siete nuevos/tres modificados exactos, sin staged ni cambios inesperados. Revisión acotada de secretos y coherencia aprobada; typecheck/build exit 0, 149/149 npm test, 16/16 sesiones, 18/18 OIDC, 14/14 preauth y 17/17 finalización. Diff/whitespace de nuevos aprobados; solo tabla ADR existente y fixtures propios, sin cambios de esquema/TTL o fuentes durante el cierre.
