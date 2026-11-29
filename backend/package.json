@@ -17,6 +17,7 @@
     "test:integration:sessions:local": "node --import tsx --test tests/session-repository.integration.ts",
     "test:integration:oidc:local": "node --import tsx --test tests/oidc-local.integration.ts",
     "test:integration:preauth:local": "node --import tsx --test tests/preauthentication.integration.ts",
+    "test:integration:finalization:local": "node --import tsx --test tests/session-finalization.integration.ts",
     "initialize:dynamodb:local": "tsx scripts/initialize-dynamodb-local.ts"
   },
   "devDependencies": {

@@ -8,9 +8,9 @@ import { assertOidcLocalReady } from '../oidc-local/repository.js';
 import { decodeOidc, encodeOidc, oidcKey, OidcLocalError, OIDC_RETENTION_MS, operationRef,
   syntheticRef, type SyntheticOidcRecord, type OidcReceipt } from '../oidc-local/transaction.js';
 import { parseExpectedCookie } from '../transport/cookies.js';
-import { consumeOidcContract, oidcContractProof, validatePkceS256, type OidcTransactionContract,
+import { consumeOidcContract, oidcContractProof, validatePkceS256, verifyConsumedOidcNonce, type OidcTransactionContract,
   type OidcTransportConfiguration } from '../transport/oidc.js';
-import type { LocalTransportProofKey } from '../transport/local-proof.js';
+import { sameProof, type LocalTransportProofKey } from '../transport/local-proof.js';
 import { exactObject, time } from '../transport/transport-error.js';
 import { decodePreauth, encodePreauth, pkceBinding, preauthKey, type StateIndex,
   type BrowserSlot, type PkceVault, type PreauthData, type PreauthKind } from './model.js';
@@ -22,6 +22,14 @@ export interface StageSyntheticAttempt {
   readonly cookieHeader: string;
   readonly verifier: Buffer;
   readonly operationId: string;
+}
+
+/** Internal synthetic snapshot only; not a browser DTO or a reusable authorization grant. */
+export interface ConsumedSyntheticAttempt {
+  readonly index: StateIndex;
+  readonly slot: BrowserSlot;
+  readonly record: SyntheticOidcRecord;
+  readonly vault: PkceVault;
 }
 
 /** No HTTP or production mode. All dependencies are explicit local-test composition. */
@@ -196,6 +204,33 @@ export class LocalPreauthenticationRepository {
       return result;
     } catch (e) { throw this.safe(e); }
     finally { verifier?.fill(0); }
+  }
+
+  /** Additive read seam for 2J. No plaintext, reopening, or change to persisted 2H schemas. */
+  async inspectConsumedForSyntheticFinalization(stateIdentifier: unknown, cookieHeader: unknown,
+    consumeOperationId: string): Promise<ConsumedSyntheticAttempt> {
+    try {
+      operationRef(consumeOperationId);
+      const state = await this.state(stateIdentifier), slotId = await this.browser(cookieHeader);
+      const index = await this.data<StateIndex>('STATE', state.locator);
+      const slot = await this.data<BrowserSlot>('SLOT', slotId);
+      if (!index || !slot || index.slot !== slotId || slot.status !== 'closed' || slot.ref !== index.ref ||
+          slot.attemptVersion !== index.attemptVersion || this.now() >= index.expiresAt || this.now() >= slot.expiresAt) throw new Error();
+      const record = await this.record(index.ref), vault = await this.data<PkceVault>('VAULT', index.ref);
+      if (!vault || vault.status !== 'closed' || vault.slot !== slotId || vault.locator !== index.locator ||
+          record.contract.status !== 'consumed' || record.contract.version !== 2 || record.operationId !== consumeOperationId ||
+          vault.operationId !== consumeOperationId) throw new Error();
+      pkceBinding(index, record); pkceBinding(vault, record);
+      const now = new Date(this.now()), browser = parseExpectedCookie(cookieHeader, 'oidc')!;
+      if (!sameProof(record.contract.stateMac, oidcContractProof(record.contract, 'state', state.raw, this.proofKey, now, false)) ||
+          !sameProof(record.contract.browserBindingMac, oidcContractProof(record.contract, 'browser-binding', browser, this.proofKey, now, false))) throw new Error();
+      return { index, slot, record, vault };
+    } catch (e) { throw this.safe(e); }
+  }
+
+  verifySyntheticFinalizationNonce(attempt: ConsumedSyntheticAttempt, nonce: unknown): boolean {
+    return verifyConsumedOidcNonce(attempt.record.contract, nonce, this.configuration, this.proofKey,
+      new Date(this.now()), attempt.slot.attemptVersion);
   }
 
   /** Reconciles the trusted synthetic reference; never returns material or a new execution grant. */
