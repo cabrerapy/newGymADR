@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## Cierre NP-003.7C.2L — 2026-11-29
+
+Preflight conforme en feature/codex desde 613e64789fb73d607b84775659e21b11b159c274; exactamente seis archivos nuevos y este estado modificado, índice vacío, commit 2K confirmado. Sin archivos inesperados o candidatos de secretos en revisión acotada. Revalidación typecheck/build y tipado estricto adicional aprobados, 170/170 npm test y 65/65 integraciones ADR (16 sesiones, 18 OIDC, 14 preauth, 17 finalización). Preflight de tabla describe-only, fixtures propios; sin cambios de esquema/TTL o fuentes 2L durante cierre. Diff/whitespace aprobados.
+
+Consolidación autorizada: cinco archivos backend en `feat(backend): define operational security contracts`; solo documento de arquitectura 2L y este estado en `docs: document NP-003.7C2L operational security contracts`. Hashes/árbol limpio se verifican tras commits, sin duplicar ni reescribir historial. Sin AWS remoto, LCM, instalaciones, frontend/infra/Docker, push o despliegue. Limitaciones productivas y decisiones pendientes preservadas.
+
+Solicitud 2M termina en «Priorizar» de sección 8; se pidió texto restante. Inspección de contratos existentes realizada, sin implementar ni declarar cerrado 2M mientras se completa su alcance. Apartados inferiores conservan historia anterior.
+
+
+## NP-003.7C.2L — Contratos locales de operación — 2026-11-29
+
+2K cerrado mediante 613e64789fb73d607b84775659e21b11b159c274 (`docs: finalize NP-003.7C2K production security decisions`), solo arquitectura 2K y este estado; árbol limpio confirmado antes de 2L. Matriz D01–D12 y secciones 12–16 completas, sin aprobar proveedores/costos/dominios/Cognito. Base inicial 5f6c0a4875e14af1c44a594a2f0ea7db4581b9cc; rama feature/codex conservada.
+
+2L aditivo: tres módulos operational-security (custodia por propósito/versión/algoritmo y caché acotada; autoridad epoch/CAS y recuperación fail-closed; retención/expiración y contratos refresh/logout), un fixture sintético y 21 pruebas nuevas. Sin integrar al HTTP o proveedores existentes ni cambiar schemas/datos. Rechazo de contexto cruzado, revocación/epoch/CSRF y absoluta antes de activación; la atomicidad productiva es obligación del futuro adaptador, no garantía de funciones puras.
+
+Resultados: 170/170 npm test, typecheck/build aprobados y tipado estricto adicional de pruebas nuevas aprobado desde backend. Integraciones ADR existentes: 16 sesiones +18 OIDC +14 preauth +17 finalización =65/65, preflight describe-only y fixtures propios, sin cambios de esquema/TTL. Documento docs/architecture/NP-003.7C2L-operational-security-contracts.md describe interfaces, máquina de recuperación, matriz de pruebas, límites y criterios. Proveedores de prueba únicamente en tests; claves CSPRNG temporales, sin secretos reales ni persistencia nueva.
+
+No listo para producción: sin autoridad externa durable/anti-restore, custodia/JWT, refresh/logout operativos, GC aprobado o presupuesto total verificado. Habitual <US$15 y máximo objetivo US$20 siguen pendientes de cotización completa y autorizaciones. Próximo propuesto: diseño/proveedor de control independiente y fencing con pruebas de restore, sujeto a autorización separada, no iniciado. 2L sin stage/commit; HEAD conserva 613e64789fb73d607b84775659e21b11b159c274. Sin frontend/infra/CDK/Docker, dependencias nuevas, AWS remoto, LCM, push/despliegue. Historia inferior preservada.
+
+
 ## Cierre NP-003.7C.2K — 2026-11-29
 
 Preflight en feature/codex, HEAD 5f6c0a4875e14af1c44a594a2f0ea7db4581b9cc: exactamente documento 2K nuevo y este estado modificado, índice vacío. Solicitud nueva completa el alcance truncado anterior. Se completan secciones 12–16: matriz D01–D12 con alternativas, recomendación, fundamento, economía, riesgo, responsable, estado y dependencia; plan incremental, criterios NO-GO Cognito y riesgos residuales. Ningún servicio/dominio/costo aprobado. Presupuesto de aplicación completa aún sin tarifas verificadas; restauración total y efectos/respuestas inciertos siguen limitaciones explícitas. Solo dos documentos autorizados para commit de cierre; árbol limpio se verifica antes de 2L. Apartados inferiores conservan historia anterior.
