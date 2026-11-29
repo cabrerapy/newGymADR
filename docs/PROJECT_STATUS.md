@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## Cierre NP-003.7C.2J — 2026-11-29
+
+Preflight conforme en feature/codex desde 9912c22: siete nuevos/tres modificados exactos, sin staged ni cambios inesperados. Revisión acotada de secretos y coherencia aprobada; typecheck/build exit 0, 149/149 npm test, 16/16 sesiones, 18/18 OIDC, 14/14 preauth y 17/17 finalización. Diff/whitespace de nuevos aprobados; solo tabla ADR existente y fixtures propios, sin cambios de esquema/TTL o fuentes durante el cierre.
+
+Commit técnico local 854f337f4e2ee1cb523df4e5cc633221caacdca6, `feat(backend): implement local BFF session finalization`, ocho archivos backend. Este estado y documento 2J se consolidan en `docs: document NP-003.7C2J session finalization`, con hash y árbol limpio verificados después del commit y antes de 2K. Sin push, duplicados, cambio de rama o reescritura. Las secciones inferiores conservan entregas previas.
+
+## NP-003.7C.2J — Finalización local de sesiones sintéticas — 2026-11-29
+
+2I consolidado exclusivamente en docs mediante 9912c228b10f4cb129c3d7a5a43e97604c6200dc (`docs: complete NP-003.7C2I BFF security audit`) desde ebb97722b9cb44207cbc54efe0b9e1d8e492c0c8. Preflight exacto y árbol limpio antes de 2J; rama feature/codex conservada. 2J sin stage ni commit, exclusivamente backend/docs.
+
+Se añade puente LOCAL de SID v1 CSPRNG/HMAC a namespace synthetic-sid-v1-kid-MAC compatible con schema 1 de SessionRepository 2C. No persiste SID raw ni promueve filas legacy a bearer. Coordinador interno exige consumo 2H, state/binding/nonce/intento/epoch y assertion de un puerto de identidad solo implementado en fixtures; usuario/roles/grants desde autoridad sintética persistida/política backend, sin identidad del request. Reserva sin sesión antes de emitir SID; commit atómico de ocho Put crea sesión/binding y recibo finalized y cerca autoridad de usuario, slot, OIDC consumed, vault cerrado e índice. Reconciliación devuelve solo metadata o abandona, nunca SID/segunda entrega.
+
+Resultados finales: typecheck/build exit 0, **149/149 npm test** (14 nuevas), **16/16 sesiones**, **18/18 OIDC**, **14/14 preauth**, **17/17 finalización nuevas**. Smoke compilado aprobado; 47 módulos ESM sin ciclos runtime. Regresiones 2C/2G/2H preservadas, pruebas entre módulos con CSRF 2F y autorización/gym 2B. Solo tabla ADR local existente tras preflight read-only y fixtures propios con limpieza comprobada; sin cambios de esquema/TTL/infra.
+
+Documento docs/architecture/NP-003.7C2J-bff-local-session-finalization.md detalla compatibilidad, CAS, claves, identidad sintética, receipt, retención, rollback y contratos pendientes. Siete archivos nuevos (tres módulos, tres de pruebas y documento); modificados preauth/repository.ts (seam aditivo sin alterar esquema), package.json (script) y este estado. Sin dependencias nuevas ni cambios en fuentes/contratos 2C, crypto 2E, autorización 2B o transporte 2F.
+
+Fences/metadata auxiliares sin TTL impiden reaplicar peticiones tardías en el entorno local; requieren retención/GC aprobado antes de producción. Epoch externo solo tiene interfaz/pruebas sintéticas: no se garantiza atomicidad distribuida ni protección ante restore completo del mismo epoch. Permanecen bloqueos de JWT/identidad y custodia productivas, record MAC, tokens protegidos/schema 2, emisión confiable de binding/CSRF preauth, HTTPS, refresh/logout y reglas WOD de negocio. No hay login, JWT simulado, endpoints /auth o /me, cookies de servidor o usuarios reales. Presupuesto máximo objetivo US$ 20/mes sin cotización total validada. Sin AWS remoto, LCM, frontend, CDK/Docker, instalaciones, push o despliegue; no se inicia otro incremento. HEAD final conserva 9912c228b10f4cb129c3d7a5a43e97604c6200dc. Los apartados inferiores conservan historia previa.
+
+Verificación final 2J: inventario exacto de siete nuevos/tres modificados, índice vacío, diff/whitespace explícito aprobados y sin candidatos de secretos en revisión acotada de patrones. Dependencias/lockfile y rutas preservadas sin cambios; app/main no importan los nuevos módulos.
+
 ## Consolidación documental NP-003.7C.2I — 2026-11-28
 
 Preflight conforme en feature/codex, HEAD ebb97722b9cb44207cbc54efe0b9e1d8e492c0c8; commits 1704b6b/ebb9772 verificados. Solo documento 2I nuevo y este estado modificado, índice vacío. Hallazgos críticos/altos revisados y preservados; diff/whitespace y revisión acotada de secretos aprobados. Se consolidan exclusivamente ambos documentos en `docs: complete NP-003.7C2I BFF security audit`, verificando después hash/árbol limpio antes de implementar 2J. Sin cambios backend, push, cambio de rama o reescritura. Los apartados inferiores conservan entregas anteriores.
