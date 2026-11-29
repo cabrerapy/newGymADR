@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## NP-003.7C.2M — Epoch, fencing y simulación de restore — 2026-11-29
+
+Limitación final: exec falla con CreateProcessSecurityEnvironment 0x8007000A; Git desde ejecutor alternativo falla al reconocer work tree. Tipado adicional y formato/patrones de secretos de cuatro archivos revisados mediante Node; estado guardado con apply_patch. git diff --check y status/HEAD/índice finales pendientes de revalidación; no se presentan como aprobados. Última lectura Git limpia e602af1; ninguna acción stage/commit/cambio de rama ejecutada en 2M.
+
+Preflight limpio en feature/codex, HEAD e602af1b7c1c80214030a2ad4e923c53d3bc5196; commits 6d1f3e5/e602af1 confirmados, sin repetir cierre 2L. Solicitud completa recibida, reemplaza el alcance truncado mencionado en la historia inferior. Revisados contratos 2C/2E/2G/2H/2J/2L y arquitectura 2I–2L.
+
+Simulación aislada en backend/tests/epoch-restore-fixtures.ts y epoch-restore.test.ts: almacén A auth restaurable y B control/recibos conservado durante restore A. Reutiliza EpochAuthority y recuperación 2L; prueba CAS, bloqueo, avance, restores parcial/completo, rechazo de generaciones antiguas y finalización tardía, revocación, autoridad caída, claves comprometidas y respuesta perdida con recibo exacto. Sin interfaces o módulos nuevos de aplicación, schemas o tablas reales.
+
+Resultados: 190/190 npm test (20 nuevas: cuatro de contratos unitarios y dieciséis de simulación), typecheck/build y tipado estricto adicional aprobados. Integraciones ADR existentes 65/65 (16 sesiones, 18 OIDC, 14 preauth, 17 finalización) ejecutadas durante la continuidad de esta solicitud antes de añadir fixtures nuevos; aplicación/SDK/infra sin cambios. Preflight describe-only y limpieza de fixtures propios, sin cambios de esquema/TTL.
+
+Documento docs/architecture/NP-003.7C2M-epoch-authority-restore-recovery.md compara A/B/C/D y recomienda C+D sujeto a aprobación: autoridad fuera del restore auth más bloqueo/avance/invalidación/reautenticación. Dos tablas no prueban independencia; scheduler síncrono no prueba durabilidad ni atomicidad distribuida. Coordinación ausente deniega. Custodia/JWT, ancla durable y fencing productivo pendientes; sin GC/TTL nuevo. Presupuesto completo habitual <US$15 y máximo objetivo US$20 sin cotización verificable.
+
+2M sin stage/commit: dos archivos de pruebas y documento nuevos, este estado modificado; HEAD preservado. Próximo recomendado: diseño aprobado y adaptador persistente de control/cercado con pruebas de crash/restore; sin iniciar 2N. Sin AWS remoto, LCM, frontend/infra/CDK/Docker, dependencias nuevas, login/endpoints/cookies operativas, push/despliegue. Historia inferior preservada.
+
 ## Cierre NP-003.7C.2L — 2026-11-29
 
 Preflight conforme en feature/codex desde 613e64789fb73d607b84775659e21b11b159c274; exactamente seis archivos nuevos y este estado modificado, índice vacío, commit 2K confirmado. Sin archivos inesperados o candidatos de secretos en revisión acotada. Revalidación typecheck/build y tipado estricto adicional aprobados, 170/170 npm test y 65/65 integraciones ADR (16 sesiones, 18 OIDC, 14 preauth, 17 finalización). Preflight de tabla describe-only, fixtures propios; sin cambios de esquema/TTL o fuentes 2L durante cierre. Diff/whitespace aprobados.
