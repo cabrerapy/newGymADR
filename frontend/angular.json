@@ -25,9 +25,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -69,6 +67,41 @@
           "builder": "@angular/build:unit-test"
         }
       }
+    },
+    "local-review": {
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "options": {
+            "assets": [],
+            "tsConfig": "local-review/tsconfig.json",
+            "index": "local-review/index.html",
+            "outputPath": ".angular/local-review-output",
+            "browser": "local-review/main.ts",
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "development": {
+              "extractLicenses": false,
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "builder": "@angular/build:application",
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "configurations": {
+            "development": {
+              "buildTarget": "local-review:build:development"
+            }
+          },
+          "builder": "@angular/build:dev-server",
+          "defaultConfiguration": "development"
+        }
+      },
+      "root": "local-review",
+      "sourceRoot": "local-review"
     }
   }
 }

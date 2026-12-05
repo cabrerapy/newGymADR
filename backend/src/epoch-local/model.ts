@@ -23,6 +23,7 @@ export function decodeState(namespace: string, item: Record<string, AttributeVal
     requireSecurity(item && Object.keys(item).length === (item.operationId ? 5 : 4) && item.PK?.S === epochKey(namespace).PK!.S && item.SK?.S === 'META' &&
       item.entity?.S === 'epoch-local-v1' && typeof item.payload?.S === 'string' && item.payload.S.length < 1000);
     const s = snapshot(JSON.parse(item.payload.S));
+    if(s.revision === 1) requireSecurity(s.generation === 1 && s.mode === 'blocked' && !item.operationId);
     if(s.revision > 1) { requireSecurity(typeof item.operationId?.S === 'string'); reference(item.operationId.S); }
     requireSecurity(JSON.stringify(encodeState(namespace,s,item.operationId?.S)) === JSON.stringify(item) ||
       Object.keys(item).every(k => JSON.stringify(item[k]) === JSON.stringify(encodeState(namespace,s,item.operationId?.S)[k as keyof ReturnType<typeof encodeState>])));

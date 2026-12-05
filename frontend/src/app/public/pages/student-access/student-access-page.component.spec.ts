@@ -24,7 +24,8 @@ describe('StudentAccessPageComponent', () => {
     expect(nativeElement.textContent).toContain('Área privada en planificación');
     expect(nativeElement.textContent).toContain('Actualmente no hay un portal privado disponible');
     expect(nativeElement.textContent).toContain('No se ha implementado autenticación');
-    expect(nativeElement.textContent).toContain('No existe todavía una ruta /portal ni un login ficticio');
+    expect(nativeElement.textContent).toContain('La ruta /portal existe como pantalla en preparación');
+    expect(nativeElement.textContent).toContain('todavía no tiene autenticación operativa');
   });
 
   it('diferencia funciones planificadas de la vía pública disponible', () => {

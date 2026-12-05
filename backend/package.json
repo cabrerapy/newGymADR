@@ -19,7 +19,14 @@
     "test:integration:preauth:local": "node --import tsx --test tests/preauthentication.integration.ts",
     "test:integration:finalization:local": "node --import tsx --test tests/session-finalization.integration.ts",
     "test:integration:epoch:local": "node --import tsx --test tests/epoch-local.integration.ts",
-    "initialize:dynamodb:local": "tsx scripts/initialize-dynamodb-local.ts"
+    "test:integration:acceptance:local": "node --import tsx --test tests/acceptance-local.integration.ts",
+    "test:integration:gym:local": "node --import tsx --test tests/gym-persistence*.integration.ts",
+    "test:integration:application:local": "node --import tsx --test tests/gym-application.integration.ts",
+    "test:integration:assignments:local": "node --import tsx --test tests/coach-assignments*.integration.ts",
+    "test:integration:evidence:local": "node --import tsx --test tests/evidence-diagnostics.integration.ts",
+    "initialize:dynamodb:local": "tsx scripts/initialize-dynamodb-local.ts",
+    "demo:local": "tsx scripts/demo-local.ts",
+    "review:report": "tsx scripts/serve-visual-report.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

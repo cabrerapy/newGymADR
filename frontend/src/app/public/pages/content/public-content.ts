@@ -397,7 +397,7 @@ export const studentAccessPageContent: StudentAccessPageContent = {
     safeguards: [
       'No se ha implementado autenticación en esta entrega.',
       'No se han creado User Pools, clientes AWS ni se ha incorporado un SDK.',
-      'No existe todavía una ruta /portal ni un login ficticio.',
+      'La ruta /portal existe como pantalla en preparación, pero todavía no tiene autenticación operativa ni funciones privadas habilitadas.',
     ],
   },
 };

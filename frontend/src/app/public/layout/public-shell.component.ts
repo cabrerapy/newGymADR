@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { SiteFooterComponent } from './site-footer.component';
 import { SiteHeaderComponent } from './site-header.component';
 
@@ -11,4 +11,10 @@ import { SiteHeaderComponent } from './site-header.component';
   styleUrl: './public-shell.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicShellComponent {}
+export class PublicShellComponent {
+  private readonly router = inject(Router);
+
+  protected get mainContentHref(): string {
+    return `${this.router.url.split('#')[0]}#contenido-principal`;
+  }
+}

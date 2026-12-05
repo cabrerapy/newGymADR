@@ -35,9 +35,9 @@ describe('FacilitiesPageComponent', () => {
   it('expone migas de pan, navegación interna y llamadas a la acción', () => {
     expect(nativeElement.querySelector('[aria-label="Migas de pan"]')).toBeTruthy();
     expect(nativeElement.querySelector('[aria-current="page"]')?.textContent).toContain('Instalaciones');
-    expect(nativeElement.querySelector('a[href="#espacios"]')).toBeTruthy();
-    expect(nativeElement.querySelector('a[href="#equipamiento"]')).toBeTruthy();
-    expect(nativeElement.querySelector('a[href="#galeria"]')).toBeTruthy();
+    expect(nativeElement.querySelector('a[href="/instalaciones#espacios"]')).toBeTruthy();
+    expect(nativeElement.querySelector('a[href="/instalaciones#equipamiento"]')).toBeTruthy();
+    expect(nativeElement.querySelector('a[href="/instalaciones#galeria"]')).toBeTruthy();
     expect(nativeElement.querySelector('a[href="/horarios"]')).toBeTruthy();
     expect(nativeElement.querySelector('a[href="/contacto"]')).toBeTruthy();
   });

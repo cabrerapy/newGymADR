@@ -27,6 +27,7 @@ test('2N: codec is versioned, exact and rejects malformed or secret-bearing reco
   const good = encodeState(ns,blocked); assert.deepEqual(decodeState(ns,good),blocked);
   for(const item of [{ ...good, token: { S: 'synthetic-private' } }, { ...good, payload: { S: '{' } },
     { ...good, payload: { S: JSON.stringify({ ...blocked, generation: 0 }) } }, { ...good, entity: { S: 'v2' } },
+    { ...good, payload: { S: JSON.stringify({ ...blocked, mode: 'serving' }) } },
     { ...good, PK: { S: 'EPOCH#synthetic-other' } }]) assert.throws(() => decodeState(ns,item), { code: 'DENIED' });
 });
 test('2N: receipt binds namespace, operation and complete before/after snapshots', () => {
